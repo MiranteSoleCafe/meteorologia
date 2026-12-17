@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b3b">
+<meta name="description" content="Central Meteorológica do Mirante Sol & Café, em Anchieta, Santa Catarina.">
+<title>Central Meteorológica | Mirante Sol & Café</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1d29;--panel:#142d3b;--panel2:#193747;--text:#f3f7f8;--muted:#b3c5ce;--gold:#f4c66a;--line:#315060}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0a1b27,#15394a 60%,#1c4652);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:30px 20px 24px;text-align:center;background:linear-gradient(180deg,#081722aa,transparent)}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:8px 0}.sub{color:var(--muted);margin:8px auto;max-width:700px}
+main{max-width:1100px;margin:auto;padding:0 18px 40px}.status{display:flex;justify-content:center;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;margin:8px 0 20px}.dot{width:8px;height:8px;border-radius:50%;background:#67d69b;box-shadow:0 0 10px #67d69b}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#193747ee,#112936ee);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 30px #0002}.hero{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:245px}.heroTop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.temp{font-size:clamp(3.6rem,9vw,5.8rem);font-weight:300;line-height:1;letter-spacing:-.07em;margin:18px 0 8px}.weatherIcon{font-size:3rem}.muted{color:var(--muted)}.label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.value{font-size:1.45rem;font-weight:650;margin-top:5px}.card h2{font-size:1rem;margin:0 0 14px}.wide{grid-column:1/-1}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.metric{background:#ffffff08;border-radius:12px;padding:12px}.metric .value{font-size:1.2rem}.sectionTitle{margin:28px 2px 12px;font-size:1.2rem}.forecast{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.day{background:#142d3b;border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center}.day .ico{font-size:1.6rem;margin:6px}.day strong{display:block}.day small{color:var(--muted)}.hours{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(92px,1fr);overflow-x:auto;gap:8px;padding-bottom:8px}.hour{background:#ffffff08;border-radius:12px;padding:12px;text-align:center}.hour .ico{font-size:1.5rem}.hour b{display:block;margin:5px 0}.sun{display:flex;gap:12px;flex-wrap:wrap}.sun>div{flex:1;min-width:130px;background:#ffffff08;padding:14px;border-radius:12px}.footer{text-align:center;color:var(--muted);font-size:.8rem;margin:28px 0 0}.error{color:#ffd0c7;background:#5a2929;padding:12px;border-radius:12px;display:none;margin:12px 0}.refresh{border:1px solid #7794a2;background:#ffffff0b;color:var(--text);border-radius:999px;padding:9px 15px;cursor:pointer;font:inherit}.refresh:hover{background:#ffffff1b}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-column:span 2}.wide{grid-column:1/-1}.forecast{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.card{padding:14px}.forecast{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">Anchieta · Santa Catarina</div>
+<h1>Mirante Sol &amp; Café</h1>
+<p class="sub">Central Meteorológica · Condições do tempo no alto do mirante, com vista para o horizonte e os vales.</p>
+</header>
+<main>
+<div class="status"><span class="dot"></span><span id="status">Conectando aos dados meteorológicos…</span></div>
+<div class="grid">
+<section class="card hero">
+<div>
+<div class="heroTop"><div><div class="label">Condições neste momento</div><div id="condition" style="font-size:1.25rem;font-weight:650;margin-top:5px">Carregando…</div></div><div class="weatherIcon" id="mainIcon">🌤️</div></div>
+<div class="temp" id="temperature">--°</div>
+<div class="muted">Sensação térmica de <strong id="feels">--°C</strong></div>
+</div>
+<div class="muted" id="updated">Aguardando atualização</div>
+</section>
+<section class="card"><div class="label">Umidade relativa</div><div class="value" id="humidity">--%</div><div class="muted">No ar</div></section>
+<section class="card"><div class="label">Vento</div><div class="value" id="wind">-- km/h</div><div class="muted" id="windDir">Direção --</div></section>
+<section class="card"><div class="label">Rajadas</div><div class="value" id="gust">-- km/h</div><div class="muted">Velocidade máxima instantânea</div></section>
+<section class="card"><div class="label">Chuva</div><div class="value" id="rain">-- mm</div><div class="muted">Precipitação atual</div></section>
+<section class="card"><div class="label">Nebulosidade</div><div class="value" id="cloud">--%</div><div class="muted">Cobertura de nuvens</div></section>
+<section class="card"><div class="label">Pressão atmosférica</div><div class="value" id="pressure">-- hPa</div><div class="muted">Pressão ao nível do mar</div></section>
+<section class="card"><div class="label">Visibilidade</div><div class="value" id="visibility">-- km</div><div class="muted">Alcance estimado</div></section>
+<section class="card"><div class="label">Índice UV</div><div class="value" id="uv">--</div><div class="muted">Radiação ultravioleta</div></section>
+<section class="card wide"><h2>Sol no mirante</h2><div class="sun"><div><div class="label">Nascer do sol</div><div class="value" id="sunrise">--:--</div></div><div><div class="label">Pôr do sol</div><div class="value" id="sunset">--:--</div></div><div><div class="label">Máxima prevista hoje</div><div class="value" id="maxToday">--°C</div></div><div><div class="label">Mínima prevista hoje</div><div class="value" id="minToday">--°C</div></div></div></section>
+</div>
+<h2 class="sectionTitle">Previsão para os próximos 7 dias</h2>
+<div class="forecast" id="forecast"><div class="muted">Carregando previsão…</div></div>
+<h2 class="sectionTitle">Próximas horas</h2>
+<div class="hours" id="hours"><div class="muted">Carregando previsão horária…</div></div>
+<div class="error" id="error"></div>
+<div style="display:flex;justify-content:center;margin-top:22px"><button class="refresh" id="refresh">↻ Atualizar agora</button></div>
+<p class="footer">Localização: 26°33'01.6"S · 53°18'28.1"W<br>Dados meteorológicos via Open-Meteo. Atualização automática a cada 15 minutos.<br>Previsões são estimativas e podem diferir das condições observadas no local.</p>
+</main>
+<script>
+const LAT=-26.550444,LON=-53.307806;
+const $=id=>document.getElementById(id);
+const weather={
+0:['Céu limpo','☀️'],1:['Predominantemente limpo','🌤️'],2:['Parcialmente nublado','⛅'],3:['Nublado','☁️'],
+45:['Nevoeiro','🌫️'],48:['Nevoeiro com geada','🌫️'],51:['Garoa leve','🌦️'],53:['Garoa moderada','🌦️'],55:['Garoa intensa','🌧️'],
+56:['Garoa congelante leve','🌧️'],57:['Garoa congelante intensa','🌧️'],61:['Chuva fraca','🌦️'],63:['Chuva moderada','🌧️'],65:['Chuva forte','🌧️'],
+66:['Chuva congelante leve','🌧️'],67:['Chuva congelante forte','🌧️'],71:['Neve fraca','🌨️'],73:['Neve moderada','🌨️'],75:['Neve forte','❄️'],
+77:['Grãos de neve','🌨️'],80:['Pancadas fracas','🌦️'],81:['Pancadas moderadas','🌧️'],82:['Pancadas fortes','⛈️'],
+85:['Pancadas de neve','🌨️'],86:['Pancadas fortes de neve','❄️'],95:['Trovoadas','⛈️'],96:['Trovoadas com granizo','⛈️'],99:['Trovoadas fortes com granizo','⛈️']
+};
+function desc(code){return weather[code]||['Condição variável','🌤️']}
+function fmt(v,d=0){return v==null?'--':Number(v).toFixed(d)}
+function direction(deg){if(deg==null)return'--';return ['N','NE','L','SE','S','SO','O','NO'][Math.round(deg/45)%8]}
+function time(v){return v?v.slice(11,16):'--:--'}
+function dayName(v,i){if(i===0)return'Hoje';return new Date(v+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit'})}
+async function load(){
+ $('error').style.display='none';$('status').textContent='Atualizando dados…';
+ const url='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,uv_index&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,precipitation_sum,wind_speed_10m_max&forecast_days=7&timezone=auto';
+ try{
+ const res=await fetch(url);if(!res.ok)throw new Error('Não foi possível obter os dados ('+res.status+').');const data=await res.json();const c=data.current,d=data.daily,h=data.hourly;
+ const w=desc(c.weather_code);$('condition').textContent=w[0];$('mainIcon').textContent=w[1];$('temperature').textContent=fmt(c.temperature_2m)+'°';$('feels').textContent=fmt(c.apparent_temperature)+'°C';
+ $('humidity').textContent=fmt(c.relative_humidity_2m)+'%';$('wind').textContent=fmt(c.wind_speed_10m)+' km/h';$('windDir').textContent='Direção '+direction(c.wind_direction_10m);
+ $('gust').textContent=fmt(c.wind_gusts_10m)+' km/h';$('rain').textContent=fmt(c.precipitation,1)+' mm';$('cloud').textContent=fmt(c.cloud_cover)+'%';
+ $('pressure').textContent=fmt(c.pressure_msl)+' hPa';$('visibility').textContent=fmt(c.visibility/1000,1)+' km';$('uv').textContent=fmt(c.uv_index,1);
+ $('sunrise').textContent=time(d.sunrise[0]);$('sunset').textContent=time(d.sunset[0]);$('maxToday').textContent=fmt(d.temperature_2m_max[0])+'°C';$('minToday').textContent=fmt(d.temperature_2m_min[0])+'°C';
+ $('forecast').innerHTML=d.time.map((date,i)=>{const x=desc(d.weather_code[i]);return '<div class="day"><strong>'+dayName(date,i)+'</strong><div class="ico">'+x[1]+'</div><small>'+x[0]+'</small><p style="margin:8px 0 2px"><b>'+fmt(d.temperature_2m_max[i])+'°</b> / '+fmt(d.temperature_2m_min[i])+'°</p><small>Chuva: '+fmt(d.precipitation_probability_max[i])+'%</small><br><small>'+fmt(d.precipitation_sum[i],1)+' mm</small></div>'}).join('');
+ const now=new Date();let start=h.time.findIndex(t=>new Date(t)>=now);if(start<0)start=0;
+ $('hours').innerHTML=h.time.slice(start,start+24).filter((_,i)=>i%2===0).map((t,j)=>{const k=start+j*2,x=desc(h.weather_code[k]);return '<div class="hour"><small>'+time(t)+'</small><div class="ico">'+x[1]+'</div><b>'+fmt(h.temperature_2m[k])+'°C</b><small>Chuva '+fmt(h.precipitation_probability[k])+'%</small><br><small>Vento '+fmt(h.wind_speed_10m[k])+' km/h</small></div>'}).join('');
+ $('updated').textContent='Atualizado em '+new Date().toLocaleString('pt-BR');$('status').textContent='Dados atualizados · previsão automática';
+ }catch(e){$('status').textContent='Não foi possível atualizar agora';$('error').textContent=e.message+' Verifique sua conexão e tente novamente.';$('error').style.display='block'}
+}
+$('refresh').addEventListener('click',load);load();setInterval(load,15*60*1000);
+</script>
+</body>
+</html>
